@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>OOP Lab — Impara la programmazione a oggetti</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#17243a;--line:#263955;--text:#edf4ff;--muted:#9aabc4;--cyan:#45dff0;--violet:#a88bff;--green:#67e6ad;--orange:#ffbd75;--red:#ff829a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2040 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#090d18df;backdrop-filter:blur(16px);border-bottom:1px solid #263955}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--cyan)}nav{display:flex;gap:22px;align-items:center}nav a{font-size:.9rem;color:var(--muted)}nav a:hover{color:var(--cyan)}
+.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.98;letter-spacing:-.06em;margin:16px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:620px;font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--panel2);color:var(--text);font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn.primary{background:var(--cyan);color:#07121b;border-color:var(--cyan)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero-art{min-height:320px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#17253d,#0d1424);position:relative;overflow:hidden;padding:28px;display:grid;place-items:center}.orbit{width:230px;height:230px;border:1px solid #45dff088;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 70px #45dff022}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #a88bff88;border-radius:50%;inset:25px;transform:rotateX(65deg) rotate(25deg)}.orbit:after{inset:-25px;transform:rotateX(65deg) rotate(-35deg)}.core{width:105px;height:105px;border-radius:28px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07121b;font-size:2.3rem;font-weight:950;box-shadow:0 0 45px #45dff055}.float{position:absolute;background:#0b1425;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--text);font-size:.82rem;font-weight:750}.f1{top:40px;left:25px}.f2{right:20px;top:95px}.f3{bottom:42px;left:42px}.f4{right:35px;bottom:35px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:50px}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:16px}.stat b{display:block;color:var(--cyan);font-size:1.45rem}.stat span{font-size:.85rem;color:var(--muted)}
+section{padding:54px 0;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:7px 0}.section-head p{color:var(--muted);max-width:520px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0e1727);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:6px 0 8px;font-size:1.14rem}.card p,.card li{color:var(--muted);font-size:.94rem}.num{font-size:.76rem;color:var(--cyan);font-weight:900;letter-spacing:.12em}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--cyan);font-size:.73rem;font-weight:750}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.code{background:#070b13;border:1px solid #263955;border-radius:15px;padding:18px;overflow:auto;color:#c9dcf5;font: .88rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.code .kw{color:#c3a5ff}.code .fn{color:#62e8f1}.code .cm{color:#7790aa}
+.callout{border-left:3px solid var(--cyan);background:#102033;padding:14px 17px;border-radius:0 12px 12px 0;color:#dceaff;margin:16px 0}
+.lesson-list{display:grid;gap:12px}.lesson{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.lesson summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px}.lesson summary::-webkit-details-marker{display:none}.lesson summary:after{content:"＋";color:var(--cyan)}.lesson[open] summary:after{content:"−"}.lesson-content{padding:0 20px 20px;color:var(--muted)}.lesson-content strong{color:var(--text)}
+.quizbox{background:linear-gradient(145deg,#14223a,#101729);border:1px solid var(--line);border-radius:22px;padding:26px}.qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem}.qtext{font-size:1.25rem;font-weight:800;margin:20px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{background:#0b1424;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--text);cursor:pointer}.option:hover{border-color:var(--cyan)}.option.correct{border-color:var(--green);background:#103326}.option.wrong{border-color:var(--red);background:#351824}.feedback{min-height:28px;margin-top:13px;color:var(--muted)}.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.doubt{background:linear-gradient(135deg,#102337,#19172f);border:1px solid #34516e;border-radius:24px;padding:28px}.doubt-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.doubt textarea{width:100%;min-height:155px;resize:vertical;background:#080f1c;border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--text);outline:none}.doubt textarea:focus{border-color:var(--cyan)}.hint{color:var(--muted);font-size:.87rem}.status{min-height:25px;color:var(--green);font-size:.9rem}.steps{counter-reset:step;display:grid;gap:12px}.step{display:flex;gap:12px;color:var(--muted)}.step:before{counter-increment:step;content:counter(step);flex:0 0 28px;height:28px;border-radius:9px;background:#1a3650;color:var(--cyan);display:grid;place-items:center;font-weight:900}
+footer{padding:32px 0 50px;color:var(--muted);border-top:1px solid var(--line);font-size:.86rem}.small{font-size:.8rem;color:var(--muted)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:58px}.hero-art{min-height:270px}.grid{grid-template-columns:1fr 1fr}.doubt-grid{grid-template-columns:1fr}nav{gap:12px}nav a{font-size:.8rem}}
+@media(max-width:560px){.wrap{padding:0 16px}.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 0}nav{width:100%;overflow:auto;padding-bottom:5px}.grid,.two,.stats,.options{grid-template-columns:1fr}.section-head{display:block}.hero{padding:48px 0}.hero-art{min-height:230px}.float{font-size:.72rem}.doubt{padding:18px}}
+
+.chat-shell{background:#091321;border:1px solid #34516e;border-radius:18px;overflow:hidden}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.chat-messages{height:360px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:88%;padding:12px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}
+.bubble.assistant{align-self:flex-start;background:#14243a;border:1px solid #2a4564;color:#e8f2ff;border-top-left-radius:5px}
+.bubble.user{align-self:flex-end;background:#123d4a;border:1px solid #267184;color:#f1fdff;border-top-right-radius:5px}
+.bubble b{color:var(--cyan)}
+.chat-compose{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);align-items:end}
+.chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:54px;max-height:150px;background:#080f1c;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}
+.chat-compose textarea:focus{border-color:var(--cyan)}
+.chat-bottom{display:flex;justify-content:space-between;gap:12px;padding:0 15px 13px;flex-wrap:wrap}
+.chat-bottom .status{font-size:.82rem}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:560px){.chat-top{align-items:flex-start}.chat-messages{height:420px}.chat-compose{flex-direction:column;align-items:stretch}.chat-compose .btn{width:100%}.bubble{max-width:96%}}
+
+/* OOP LAB — editor e compilatore didattico */
+.compiler-panel{margin-top:22px;background:#0b1423;border:1px solid #34516e;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0005}
+.compiler-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:#111f33;border-bottom:1px solid #263955;flex-wrap:wrap}
+.compiler-dots{display:flex;gap:7px}.compiler-dots i{width:9px;height:9px;border-radius:50%;background:#ff829a}.compiler-dots i:nth-child(2){background:#ffbd75}.compiler-dots i:nth-child(3){background:#67e6ad}
+.compiler-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr)}
+.compiler-editor{min-width:0;border-right:1px solid #263955}.compiler-label{padding:11px 16px;color:#9aabc4;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #263955;display:flex;justify-content:space-between;gap:8px}
+.compiler-editor textarea{display:block;width:100%;min-height:390px;resize:vertical;border:0;outline:0;background:#080f1c;color:#d9f4ff;padding:18px;font: .9rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}.compiler-input{width:100%;min-height:76px;resize:vertical;background:#080f1c;color:#d9f4ff;border:1px solid #263955;border-radius:10px;padding:12px;font: .88rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.compiler-side label{font-size:.8rem;color:#9aabc4;display:block;margin:4px 0 7px}
+.compiler-side{padding:16px;display:flex;flex-direction:column;gap:13px}.compiler-side p{margin:0;color:#9aabc4;font-size:.88rem}.compiler-output{min-height:170px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#070d17;border:1px solid #263955;border-radius:12px;padding:14px;color:#cde7f5;font: .86rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.compiler-status{font-weight:750;font-size:.88rem}.compiler-status.ok{color:#67e6ad}.compiler-status.err{color:#ff829a}.compiler-actions{display:flex;gap:9px;flex-wrap:wrap}.compiler-note{font-size:.8rem;color:#9aabc4;padding:0 18px 16px}.compiler-note strong{color:#ffbd75}
+@media(max-width:760px){.compiler-body{grid-template-columns:1fr}.compiler-editor{border-right:0;border-bottom:1px solid #263955}.compiler-editor textarea{min-height:330px}.compiler-side{padding:14px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">OOP<span>_</span>LAB</a>
+  <nav><a href="#percorso">Percorso</a><a href="#lezioni">Lezioni</a><a href="#approfondimenti">Approfondimenti</a><a href="#codice">C++</a><a href="#quiz">Quiz</a><a href="#dubbi">Tutor AI</a></nav>
+</div></header>
+<main>
+<div class="wrap" id="home">
+  <div class="hero">
+    <div><div class="eyebrow">Informatica · Quarta · Scienze applicate</div>
+      <h1>Capisci la OOP.<br><em>Un oggetto</em> alla volta.</h1>
+      <p>Un laboratorio digitale per studiare la programmazione orientata agli oggetti in C++. Lezioni brevi, esempi, schemi e verifiche: non solo definizioni da memorizzare, ma concetti da capire.</p>
+      <div class="actions"><a class="btn primary" href="#percorso">Inizia a studiare →</a><a class="btn" href="#quiz">Vai al quiz</a></div>
+    </div>
+    <div class="hero-art" aria-label="Illustrazione astratta di un oggetto digitale">
+      <span class="float f1">CLASS</span><span class="float f2">METHOD()</span><span class="float f3">PRIVATE</span><span class="float f4">C++</span>
+      <div class="orbit"><div class="core">OOP</div></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>12</b><span>argomenti + schede approfondite</span></div>
+    <div class="stat"><b>C++</b><span>esempi di codice commentati</span></div>
+    <div class="stat"><b>∞</b><span>domande nella sezione dubbi</span></div>
+  </div>
+</div>
+
+<section id="percorso"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Mappa di studio</div><h2>Il percorso</h2></div><p>Segui l'ordine consigliato oppure apri direttamente l'argomento che vuoi ripassare.</p></div>
+  <div class="grid">
+    <a class="card" href="#lezioni"><div class="num">01 — BASI</div><h3>Che cos'è la OOP</h3><p>Origini, obiettivi e analogia con i componenti di un computer.</p><span class="tag">Fondamenti</span></a>
+    <a class="card" href="#lezioni"><div class="num">02 — MODELLO</div><h3>Classi e istanze</h3><p>La differenza tra un modello astratto e un oggetto concreto.</p><span class="tag">Concetti chiave</span></a>
+    <a class="card" href="#lezioni"><div class="num">03 — STRUTTURA</div><h3>Attributi e metodi</h3><p>Stato, comportamenti, modificatori e query.</p><span class="tag">Componenti</span></a>
+    <a class="card" href="#codice"><div class="num">04 — C++</div><h3>Definire una classe</h3><p>class, public, private, protected e interfaccia.</p><span class="tag">Codice</span></a>
+    <a class="card" href="#lezioni"><div class="num">05 — CICLO DI VITA</div><h3>Costruttori e distruttori</h3><p>Creazione, inizializzazione e distruzione degli oggetti.</p><span class="tag">C++</span></a>
+    <a class="card" href="#lezioni"><div class="num">06 — CONTROLLO</div><h3>Get, set e scope</h3><p>Accesso controllato agli attributi e operatore ::.</p><span class="tag">Incapsulamento</span></a>
+    <a class="card" href="#lezioni"><div class="num">07 — RELAZIONI</div><h3>Aggregazione</h3><p>Come più oggetti collaborano in un sistema.</p><span class="tag">Composizione</span></a>
+    <a class="card" href="#lezioni"><div class="num">08 — GERARCHIE</div><h3>Ereditarietà e protected</h3><p>Superclassi, sottoclassi e riuso del codice.</p><span class="tag">Estensione</span></a>
+    <a class="card" href="#lezioni"><div class="num">09 — COMPORTAMENTI</div><h3>Polimorfismo</h3><p>Overloading e overriding: stessa interfaccia, usi diversi.</p><span class="tag">Concetto avanzato</span></a>
+  </div>
+</div></section>
+
+<section id="lezioni"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Spiegazioni essenziali</div><h2>Lezioni interattive</h2></div><p>Apri ogni scheda per leggere la spiegazione, gli esempi e le differenze da ricordare.</p></div>
+  <div class="lesson-list">
+    <details class="lesson" open><summary>1. Programmazione orientata agli oggetti (OOP)</summary><div class="lesson-content">
+      <p>La <strong>OOP</strong> (Object-Oriented Programming) organizza un programma in componenti autonomi chiamati <strong>oggetti</strong>, che possiedono dati e funzionalità e comunicano tra loro.</p>
+      <p>Il suo obiettivo importante è la <strong>riusabilità</strong>: creare software che possa essere modificato, ampliato e mantenuto anche da programmatori diversi da chi lo ha scritto.</p>
+      <div class="callout"><strong>Analogia:</strong> un computer è formato da CPU, RAM, scheda madre e memoria. Ogni componente ha un ruolo, una struttura interna e modalità definite per comunicare con gli altri. Nella OOP gli oggetti collaborano in modo simile.</div>
+      <p>Le tre caratteristiche fondamentali sono <strong>incapsulamento</strong>, <strong>ereditarietà</strong> e <strong>polimorfismo</strong>.</p>
+    </div></details>
+    <details class="lesson"><summary>2. Classi e istanze</summary><div class="lesson-content">
+      <p>Una <strong>classe</strong> è un modello astratto che descrive gli attributi e i metodi comuni a una famiglia di oggetti. Un'<strong>istanza</strong> è un singolo oggetto concreto creato a partire da quella classe.</p>
+      <div class="callout">Esempio: <strong>Motocicletta</strong> è la classe; una specifica Aprilia SR con una determinata targa è un'istanza.</div>
+      <p>La classe stabilisce quali caratteristiche e comportamenti sono previsti; ogni istanza possiede i propri valori.</p>
+    </div></details>
+    <details class="lesson"><summary>3. Attributi, metodi e stato</summary><div class="lesson-content">
+      <p>Gli <strong>attributi</strong> (o proprietà) descrivono le caratteristiche dell'oggetto. I loro valori in un certo momento costituiscono il suo <strong>stato</strong>.</p>
+      <p>I <strong>metodi</strong> sono le operazioni che l'oggetto può compiere. Per esempio, una motocicletta può avere gli attributi marca, colore e cilindrata e i metodi AvviaMotore(), Accelera() e Rifornimento().</p>
+      <ul><li><strong>Metodo modificatore:</strong> cambia lo stato, ad esempio AvviaMotore().</li><li><strong>Metodo query:</strong> legge o comunica lo stato senza modificarlo, ad esempio eInRiserva().</li></ul>
+      <p>Le parentesi tonde distinguono convenzionalmente i metodi dagli attributi: <code>Modello</code> è un attributo, <code>Accelera()</code> è un metodo.</p>
+    </div></details>
+    <details class="lesson"><summary>4. Visibilità: public, private e protected</summary><div class="lesson-content">
+      <p>Gli specificatori di accesso decidono da dove si possono utilizzare i membri della classe.</p>
+      <ul><li><strong>public:</strong> accessibile dall'interno e dall'esterno della classe.</li><li><strong>private:</strong> accessibile soltanto dai membri della stessa classe.</li><li><strong>protected:</strong> accessibile dalla classe e dalle classi derivate, ma non direttamente dall'esterno.</li></ul>
+      <div class="callout">L'insieme dei membri pubblici costituisce l'<strong>interfaccia</strong>: ciò che l'oggetto rende disponibile agli altri componenti del programma.</div>
+    </div></details>
+    <details class="lesson"><summary>5. Costruttore e distruttore</summary><div class="lesson-content">
+      <p>Il <strong>costruttore</strong> è una funzione membro speciale, con lo stesso nome della classe e senza tipo di ritorno. Viene eseguito automaticamente quando si crea un oggetto e serve soprattutto a inizializzarlo.</p>
+      <p>Si possono definire più costruttori con liste di parametri diverse: è un caso di <strong>overloading</strong>.</p>
+      <p>Il <strong>distruttore</strong> si scrive con il simbolo <code>~</code> seguito dal nome della classe. Viene eseguito automaticamente quando l'oggetto viene distrutto. Una classe ha un solo distruttore, che non può essere sovraccaricato.</p>
+    </div></details>
+    <details class="lesson"><summary>6. Il metodo main()</summary><div class="lesson-content">
+      <p>Il <code>main()</code> è il punto di ingresso di un normale programma C++. Al suo interno si possono creare istanze, ricevere dati e chiamare i metodi degli oggetti.</p>
+      <p>Per esempio, si può creare <code>Rettangolo rect(5, 3)</code> e poi richiamare <code>rect.Area()</code>. L'operatore punto permette di accedere ai membri pubblici dell'oggetto.</p>
+    </div></details>
+    <details class="lesson"><summary>7. Metodi get() e set()</summary><div class="lesson-content">
+      <p>I metodi <strong>get</strong> permettono di leggere un attributo; i metodi <strong>set</strong> permettono di modificarlo in modo controllato.</p>
+      <p>Esempio: SetSerbatoio(500) può rifiutare o limitare il valore se la capacità massima dell'auto è 100 litri. In questo modo si evita che un dato non valido comprometta il programma.</p>
+      <div class="callout">Buona pratica: mantenere gli attributi privati e gestirli attraverso metodi pubblici che controllano i valori.</div>
+    </div></details>
+    <details class="lesson"><summary>8. Class scope e operatore ::</summary><div class="lesson-content">
+      <p>Si possono dichiarare i prototipi dei metodi all'interno della classe e definire i corpi all'esterno. L'operatore di <strong>scope resolution</strong> <code>::</code> specifica a quale classe appartiene il metodo.</p>
+      <p>Esempio: <code>int Rettangolo::Area()</code> indica che Area() è un metodo della classe Rettangolo.</p>
+    </div></details>
+    <details class="lesson"><summary>9. Aggregazione di classi</summary><div class="lesson-content">
+      <p>L'<strong>aggregazione</strong> descrive una relazione in cui un oggetto utilizza o contiene altri oggetti. Permette di rappresentare sistemi complessi combinando componenti più semplici.</p>
+      <p>Esempio: uno Studente utilizza una Scrivania e la Scrivania contiene un Computer. Ogni oggetto mantiene un ruolo preciso e collabora con gli altri.</p>
+    </div></details>
+    <details class="lesson"><summary>10. Ereditarietà</summary><div class="lesson-content">
+      <p>L'<strong>ereditarietà</strong> permette di definire una nuova classe partendo da una classe già esistente.</p>
+      <ul><li><strong>Superclasse o classe base:</strong> contiene caratteristiche più generali.</li><li><strong>Sottoclasse o classe derivata:</strong> eredita e può specializzare o aggiungere caratteristiche.</li></ul>
+      <p>Esempio: Poligono può essere la classe base; Triangolo e Pentagono possono essere classi derivate.</p>
+      <div class="callout">In C++ si usa una sintassi come <code>class Pentagono : public Poligono</code>. Il costruttore della classe base deve essere inizializzato prima che venga eseguito il corpo del costruttore derivato.</div>
+    </div></details>
+    <details class="lesson"><summary>11. Il livello protected</summary><div class="lesson-content">
+      <p><code>protected</code> permette alle classi derivate di accedere ai membri protetti attraverso i propri metodi, senza renderli pubblici a tutto il programma. È utile quando <code>private</code> sarebbe troppo restrittivo e <code>public</code> troppo permissivo.</p>
+    </div></details>
+    <details class="lesson"><summary>12. Polimorfismo: overloading e overriding</summary><div class="lesson-content">
+      <p>Il <strong>polimorfismo</strong> permette di ottenere comportamenti diversi attraverso un'interfaccia o un nome comune.</p>
+      <ul><li><strong>Overloading:</strong> più metodi hanno lo stesso nome, ma parametri diversi per numero o tipo. La scelta dipende dagli argomenti della chiamata.</li><li><strong>Overriding:</strong> una classe derivata ridefinisce un metodo ereditato mantenendone la stessa segnatura, ma fornendo un'implementazione specifica.</li></ul>
+      <div class="callout">L'overriding è legato all'ereditarietà. In C++ il polimorfismo dinamico si realizza con funzioni virtuali e ridefinizioni nelle classi derivate.</div>
+    </div></details>
+  </div>
+</div></section>
+<section id="approfondimenti"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Livello 2 · Studio completo</div><h2>Approfondimenti per ogni argomento</h2></div><p>Definizioni più precise, passaggi da saper spiegare, esempi C++ e gli errori tipici da evitare. Queste schede completano le lezioni sintetiche.</p></div>
+  <div class="lesson-list">
+    <details class="lesson"><summary>01 · OOP: principi, vantaggi e confronto con la programmazione procedurale</summary><div class="lesson-content">
+      <p>La <strong>programmazione orientata agli oggetti</strong> organizza il programma attorno a entità chiamate oggetti. Ogni oggetto combina dati (stato) e funzioni (comportamento). Una classe descrive la struttura comune a una famiglia di oggetti.</p>
+      <ul><li><strong>Incapsulamento:</strong> dati e funzioni che li gestiscono vengono raccolti nella classe; l'accesso ai dati può essere controllato.</li><li><strong>Astrazione:</strong> si espongono le operazioni importanti nascondendo i dettagli interni non necessari a chi usa l'oggetto.</li><li><strong>Ereditarietà:</strong> una nuova classe può riutilizzare e specializzare una classe esistente.</li><li><strong>Polimorfismo:</strong> un'interfaccia comune può produrre comportamenti diversi a seconda dell'oggetto concreto.</li></ul>
+      <p>Nella programmazione procedurale il programma è organizzato soprattutto in funzioni e dati; nella OOP si modellano anche le entità del problema. Non significa che una tecnica sia sempre migliore: la scelta dipende dal problema.</p>
+      <div class="callout"><strong>Da dire all'interrogazione:</strong> “La OOP rende possibile modellare il problema tramite oggetti che uniscono stato e comportamento, favorendo modularità, riuso e manutenzione”.</div>
+    </div></details>
+    <details class="lesson"><summary>02 · Classi, oggetti e istanze: modello, identità e stato</summary><div class="lesson-content">
+      <p>Una <strong>classe</strong> è una descrizione astratta; un <strong>oggetto</strong> è un'entità concreta creata usando quella descrizione. Il termine <strong>istanza</strong> indica un oggetto appartenente a una determinata classe.</p>
+      <p>Ogni oggetto possiede una propria identità e un proprio stato. Due oggetti della stessa classe hanno gli stessi tipi di attributi e gli stessi metodi, ma possono contenere valori diversi.</p>
+      <div class="code">Studente s1;  // prima istanza
+Studente s2;  // seconda istanza
+// s1 e s2 appartengono alla stessa classe,
+// ma rappresentano oggetti distinti.</div>
+      <p>La dichiarazione di una variabile-oggetto crea un oggetto; il costruttore viene chiamato per inizializzarlo. In C++ la memoria e la durata dell'oggetto dipendono anche da dove e come viene dichiarato.</p>
+      <div class="callout"><strong>Errore tipico:</strong> dire che classe e oggetto sono sinonimi. La classe è il modello; l'oggetto è la realizzazione concreta.</div>
+    </div></details>
+    <details class="lesson"><summary>03 · Attributi e metodi: stato, comportamento e const</summary><div class="lesson-content">
+      <p>Gli <strong>attributi</strong> sono variabili membro che descrivono le caratteristiche e lo stato dell'oggetto. I <strong>metodi</strong> sono funzioni membro che definiscono le operazioni consentite.</p>
+      <div class="code">class Lampada {
+private:
+    bool accesa = false;
+public:
+    void accendi() { accesa = true; }
+    void spegni() { accesa = false; }
+    bool stato() const { return accesa; }
+};</div>
+      <p>Il metodo <code>stato()</code> è marcato <code>const</code>: dichiara che non modifica lo stato osservabile dell'oggetto. È una buona pratica per i metodi che si limitano a leggere dati.</p>
+      <p>Si distinguono spesso metodi <strong>di modifica</strong> (setter), <strong>di consultazione</strong> (getter) e metodi che eseguono operazioni specifiche del dominio.</p>
+    </div></details>
+    <details class="lesson"><summary>04 · Struttura di una classe C++ e specificatori di accesso</summary><div class="lesson-content">
+      <p>Una classe si definisce con la parola chiave <code>class</code>, un nome e un blocco tra parentesi graffe. In C++ la definizione termina con un punto e virgola. I membri sono organizzati in sezioni.</p>
+      <div class="code">class Conto {
+private:
+    double saldo;
+public:
+    void deposita(double importo);
+    double leggiSaldo() const;
+};</div>
+      <ul><li><strong>private:</strong> accessibile dai membri della classe e dagli eventuali friend autorizzati.</li><li><strong>public:</strong> accessibile dall'esterno tramite un oggetto.</li><li><strong>protected:</strong> accessibile nella classe stessa e nelle classi derivate, con le regole previste dal linguaggio.</li></ul>
+      <p>Per <code>class</code> l'accesso predefinito è <code>private</code>; per <code>struct</code> è <code>public</code>. Una classe ben progettata espone un'interfaccia pubblica essenziale e mantiene privati i dettagli interni.</p>
+    </div></details>
+    <details class="lesson"><summary>05 · Costruttori: default, con parametri e inizializzazione</summary><div class="lesson-content">
+      <p>Il <strong>costruttore</strong> ha lo stesso nome della classe, non ha tipo di ritorno e viene eseguito automaticamente quando nasce un oggetto. Serve a portare l'oggetto in uno stato iniziale valido.</p>
+      <div class="code">class Rettangolo {
+private:
+    int base, altezza;
+public:
+    Rettangolo() : base(1), altezza(1) {}
+    Rettangolo(int b, int h) : base(b), altezza(h) {}
+};</div>
+      <p>Il primo è un costruttore senza parametri; il secondo riceve due valori. La <strong>lista di inizializzazione</strong> (dopo i due punti) inizializza direttamente i membri ed è spesso preferibile all'assegnazione nel corpo.</p>
+      <p>Più costruttori con parametri differenti costituiscono un esempio di overloading. Se non viene definito alcun costruttore, il compilatore può fornire un costruttore predefinito; definendone uno con parametri, non è automatico che esista anche quello senza parametri.</p>
+    </div></details>
+    <details class="lesson"><summary>06 · Distruttore e durata di vita degli oggetti</summary><div class="lesson-content">
+      <p>Il <strong>distruttore</strong> ha il nome della classe preceduto da <code>~</code>, non riceve parametri e non restituisce valori. Viene chiamato quando l'oggetto termina la propria durata di vita.</p>
+      <div class="code">class Messaggio {
+public:
+    Messaggio()  { /* inizializzazione */ }
+    ~Messaggio() { /* pulizia necessaria */ }
+};</div>
+      <p>È utile soprattutto quando una classe gestisce risorse che devono essere rilasciate, come memoria dinamica o file. Per gli oggetti automatici, il distruttore viene chiamato quando si esce dal blocco in cui sono stati creati; per oggetti dinamici creati con <code>new</code>, viene chiamato con <code>delete</code>.</p>
+      <div class="callout">In C++ moderno è spesso preferibile usare oggetti standard e RAII (per esempio <code>std::string</code> e contenitori STL) invece di gestire manualmente risorse quando non è necessario.</div>
+    </div></details>
+    <details class="lesson"><summary>07 · main(), creazione degli oggetti e chiamata dei metodi</summary><div class="lesson-content">
+      <p><code>main()</code> è il punto di ingresso di un normale programma C++. Qui si dichiarano gli oggetti necessari e si chiamano i loro metodi pubblici.</p>
+      <div class="code">int main() {
+    Rettangolo r(5, 3);
+    int area = r.calcolaArea();
+    return 0;
+}</div>
+      <p>L'operatore punto <code>.</code> permette di accedere ai membri pubblici di un oggetto. Se si lavora tramite un puntatore a oggetto si usa invece <code>-&gt;</code>. Il valore restituito da <code>main</code> comunica al sistema operativo l'esito del programma: normalmente <code>0</code> indica terminazione corretta.</p>
+    </div></details>
+    <details class="lesson"><summary>08 · Getter e setter: controllo e validazione dei dati</summary><div class="lesson-content">
+      <p>Un <strong>getter</strong> restituisce il valore di un attributo senza esporlo direttamente. Un <strong>setter</strong> modifica un attributo e può controllare che il nuovo valore sia valido.</p>
+      <div class="code">class Studente {
+private:
+    int voto;
+public:
+    Studente() : voto(0) {}
+    int getVoto() const { return voto; }
+    bool setVoto(int v) {
+        if (v < 0 || v > 10) return false;
+        voto = v;
+        return true;
+    }
+};</div>
+      <p>Il setter restituisce <code>false</code> se il valore non è ammesso e non modifica l'oggetto. In questo modo la classe protegge una propria regola di validità (invariante).</p>
+      <p>Non è obbligatorio creare getter e setter per ogni attributo: si espongono solo le operazioni davvero utili, così da non rendere pubblici dettagli interni senza motivo.</p>
+    </div></details>
+    <details class="lesson"><summary>09 · Scope resolution ::: definizioni fuori dalla classe</summary><div class="lesson-content">
+      <p>L'operatore di risoluzione dello scope <code>::</code> specifica a quale classe o ambito appartiene un nome. È usato, tra l'altro, per definire fuori dalla classe un metodo dichiarato al suo interno.</p>
+      <div class="code">class Cerchio {
+private:
+    double raggio;
+public:
+    Cerchio(double r);
+    double area() const;
+};
+
+Cerchio::Cerchio(double r) : raggio(r) {}
+double Cerchio::area() const {
+    return 3.14159 * raggio * raggio;
+}</div>
+      <p><code>Cerchio::area</code> significa che il metodo <code>area</code> appartiene alla classe <code>Cerchio</code>. La dichiarazione resta nella classe, mentre il corpo viene scritto fuori.</p>
+    </div></details>
+    <details class="lesson"><summary>10 · Aggregazione: relazione tra oggetti</summary><div class="lesson-content">
+      <p>L'<strong>aggregazione</strong> rappresenta una relazione “ha-un” (has-a): un oggetto contiene o conosce un riferimento a un altro oggetto, ma i due possono avere cicli di vita indipendenti.</p>
+      <div class="code">class Motore { /* ... */ };
+
+class Auto {
+private:
+    Motore* motore; // riferimento a un motore
+public:
+    Auto(Motore* m) : motore(m) {}
+};</div>
+      <p>Nell'esempio l'auto usa un motore, ma il puntatore non implica che l'auto ne sia proprietaria: il motore può esistere indipendentemente. In un progetto reale occorre chiarire chi possiede la risorsa; per riferimenti non proprietari si possono usare riferimenti o puntatori con durata di vita garantita.</p>
+      <p>Da distinguere dalla <strong>composizione</strong>, forma più forte di relazione parte-tutto in cui il componente è normalmente gestito come parte del ciclo di vita dell'oggetto contenitore.</p>
+    </div></details>
+    <details class="lesson"><summary>11 · Ereditarietà: classe base, derivata e riuso</summary><div class="lesson-content">
+      <p>L'<strong>ereditarietà</strong> permette di definire una classe derivata a partire da una classe base. La derivata può aggiungere membri e specializzare comportamenti già presenti nella base.</p>
+      <div class="code">class Animale {
+public:
+    void respira() { }
+};
+
+class Cane : public Animale {
+public:
+    void abbaia() { }
+};
+
+int main() {
+    Cane c;
+    c.respira();
+    c.abbaia();
+}</div>
+      <p>Con ereditarietà <code>public</code>, i membri pubblici della base restano pubblici nella derivata e quelli protected restano protected. I membri private della base non sono accessibili direttamente dalla derivata, anche se fanno parte della base dell'oggetto.</p>
+      <p>L'ereditarietà pubblica esprime normalmente una relazione “è-un” (is-a): un Cane è un Animale. Non va usata solo per riutilizzare codice quando la relazione concettuale non è corretta.</p>
+    </div></details>
+    <details class="lesson"><summary>12 · Polimorfismo: overloading, overriding e funzioni virtuali</summary><div class="lesson-content">
+      <p><strong>Overloading:</strong> più funzioni hanno lo stesso nome ma liste di parametri differenti. Il compilatore sceglie quale chiamare in base agli argomenti.</p>
+      <div class="code">int somma(int a, int b);
+double somma(double a, double b);
+int somma(int a, int b, int c);</div>
+      <p><strong>Overriding:</strong> una classe derivata ridefinisce una funzione virtuale ereditata, mantenendo una segnatura compatibile.</p>
+      <div class="code">class Animale {
+public:
+    virtual void verso() const { }
+    virtual ~Animale() = default;
+};
+
+class Gatto : public Animale {
+public:
+    void verso() const override { /* miagola */ }
+};</div>
+      <p>La parola chiave <code>virtual</code> abilita il dispatch dinamico: se si chiama <code>verso()</code> tramite un riferimento o puntatore alla classe base, viene eseguita la versione dell'oggetto concreto. <code>override</code> chiede al compilatore di verificare che la funzione stia davvero ridefinendo una funzione virtuale.</p>
+      <div class="callout"><strong>Non confondere:</strong> overloading = stesso nome, parametri diversi; overriding = ridefinizione di un metodo virtuale ereditato nella classe derivata.</div>
+    </div></details>
+  </div>
+  <div class="callout"><strong>Metodo di studio:</strong> per ogni scheda prova a spiegare prima la definizione, poi un esempio concreto e infine la differenza rispetto al concetto più simile. È una buona struttura per un'interrogazione.</div>
+</div></section>
+
+<section id="codice"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Dal concetto al programma</div><h2>Laboratorio C++</h2></div><p>Studia l'esempio, modifica il codice e prova a eseguirlo nel laboratorio interattivo.</p></div>
+  <div class="two">
+    <div class="code"><span class="kw">class</span> Rettangolo {
+<span class="kw">private</span>:
+    <span class="kw">int</span> base, altezza;
+
+<span class="kw">public</span>:
+    Rettangolo(<span class="kw">int</span> b, <span class="kw">int</span> h) {
+        base = b;
+        altezza = h;
+    }
+
+    <span class="kw">int</span> <span class="fn">Area</span>() {
+        <span class="kw">return</span> base * altezza;
+    }
+
+    <span class="kw">int</span> <span class="fn">Perimetro</span>() {
+        <span class="kw">return</span> 2 * (base + altezza);
+    }
+};</div>
+    <div><div class="card"><span class="tag">Come leggerlo</span><h3>La classe Rettangolo</h3><p><strong>base e altezza</strong> sono private: non si modificano direttamente dall'esterno.</p><p><strong>Rettangolo(b, h)</strong> è il costruttore: assegna i valori iniziali.</p><p><strong>Area()</strong> restituisce base × altezza.</p><p><strong>Perimetro()</strong> restituisce 2 × (base + altezza).</p></div>
+      <div class="callout"><strong>Attenzione:</strong> il costruttore inizializza l'oggetto; Area() e Perimetro() sono metodi che eseguono calcoli.</div></div>
+  </div>
+  <div class="compiler-panel">
+    <div class="compiler-head"><div style="display:flex;align-items:center;gap:12px"><span class="compiler-dots"><i></i><i></i><i></i></span><strong>OOP LAB · C++ PLAYGROUND</strong></div><span class="tag">EDITOR INTERATTIVO</span></div>
+    <div class="compiler-body">
+      <div class="compiler-editor"><div class="compiler-label"><span>main.cpp · modifica il codice</span><span> C++</span></div>
+        <textarea id="cppCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor codice C++">#include <iostream>
+using namespace std;
+
+class Rettangolo {
+private:
+    int base, altezza;
+public:
+    Rettangolo(int b, int h) {
+        base = b;
+        altezza = h;
+    }
+    int Area() { return base * altezza; }
+    int Perimetro() { return 2 * (base + altezza); }
+};
+
+int main() {
+    Rettangolo figura(5, 3);
+    cout << "Area = " << figura.Area() << endl;
+    cout << "Perimetro = " << figura.Perimetro() << endl;
+    return 0;
+}</textarea>
+      </div>
+      <div class="compiler-side"><div><span class="tag">OUTPUT / DIAGNOSTICA</span><h3 style="margin:9px 0 4px">Console</h3><p>Premi compila per controllare il codice e vedere il risultato.</p></div>
+        <div id="cppStatus" class="compiler-status">● Compilatore pronto · C++17</div>
+        <label for="cppInput">INPUT (dati per cin)</label>
+        <textarea id="cppInput" class="compiler-input" spellcheck="false" placeholder="Scrivi qui i dati richiesti dal programma, uno per riga…"></textarea>
+        <pre id="cppOutput" class="compiler-output" aria-live="polite">Compilatore C++ reale pronto. Premi “Compila ed esegui”.</pre>
+        <div class="compiler-actions"><button class="btn primary" id="runCpp">▶ Compila ed esegui</button><button class="btn" id="resetCpp">Ripristina esempio</button></div>
+      </div>
+    </div>
+    <div class="compiler-note"><strong>Compilatore reale:</strong> usa GCC 9.2 con standard C++17 tramite Judge0. Supporta variabili, condizioni, cicli, funzioni, array, stringhe, vector, puntatori, classi, ereditarietà, polimorfismo, STL e ricorsione. Per compilare serve una connessione Internet: il codice e l'input vengono inviati al servizio esterno per l'esecuzione. File locali, rete e programmi multi-file non sono disponibili in questa console.</div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Controlla la preparazione</div><h2>Quiz di ripasso</h2></div><p>Ogni tentativo propone 8 domande casuali da un archivio più ampio. Rispondi e ricevi subito una spiegazione.</p></div>
+  <div class="quizbox">
+    <div class="qtop"><span id="qcount">Domanda 1 di 8</span><span id="score">Punteggio: 0</span></div>
+    <div class="qtext" id="question">Una classe è…</div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite">Seleziona una risposta.</div>
+    <div class="quiz-actions"><button class="btn" id="restart">Ricomincia</button><button class="btn primary" id="next" disabled>Prossima →</button></div>
+  </div>
+</div></section>
+
+
+<section id="dubbi"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Tutor AI integrato</div><h2>Chiedi al tutor</h2></div><p>Una chat dentro OOP LAB: puoi chiedere spiegazioni, esempi C++, correzioni e simulazioni d'interrogazione senza lasciare la pagina.</p></div>
+  <div class="doubt">
+    <div class="chat-shell">
+      <div class="chat-top"><div><span class="tag">OOP TUTOR · C++</span><h3 style="margin:10px 0 2px">La tua aula virtuale</h3><p class="hint" style="margin:0">Risposte in italiano, calibrate per la quarta superiore.</p></div><button class="btn" id="clearChat">Nuova chat</button></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="bubble assistant"><b>Tutor OOP</b><br>Ciao! Sono il tutor di OOP LAB. Chiedimi, per esempio, la differenza tra classe e oggetto, oppure incolla un codice C++ che vuoi capire.</div>
+      </div>
+      <div class="chat-compose">
+        <textarea id="chatInput" rows="2" placeholder="Scrivi qui il tuo dubbio… (es. spiegami protected con un esempio)"></textarea>
+        <button class="btn primary" id="sendChat">Invia ↑</button>
+      </div>
+      <div class="chat-bottom"><span class="hint">Invio per mandare · Shift + Invio per andare a capo</span><span id="chatStatus" class="status" role="status"></span></div>
+    </div>
+    <div class="callout"><strong>Come si attiva:</strong> la chat è già predisposta, ma per ricevere risposte AI serve avviare il piccolo server incluso nel pacchetto e configurare una chiave API sul server. La chiave non va mai inserita nel file HTML o condivisa.</div>
+    <p class="hint">Per sicurezza, il sito non salva la conversazione su un account: la cronologia resta nella pagina aperta e si azzera con “Nuova chat”.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">OOP_LAB · Materiale di studio per Informatica · Quarta liceo scientifico, Scienze applicate.<br><span class="small">Contenuti didattici basati sugli argomenti forniti. Gli esempi sono semplificati per facilitare lo studio.</span></div></footer>
+<script>
+
+// Compilatore C++ reale tramite Judge0 (GCC 9.2, standard C++17).
+// Il codice viene compilato/eseguito in un ambiente remoto isolato, non simulato in JavaScript.
+const cppDefault = document.getElementById('cppCode').value;
+const cppStatus = document.getElementById('cppStatus');
+const cppOutput = document.getElementById('cppOutput');
+const cppInput = document.getElementById('cppInput');
+const JUDGE0 = 'https://ce.judge0.com';
+let cppBusy = false;
+function cppSetStatus(message, kind='') {
+  cppStatus.textContent = '● ' + message;
+  cppStatus.className = 'compiler-status' + (kind ? ' ' + kind : '');
+}
+function cppPrint(text) { cppOutput.textContent = text || '(nessun output)'; }
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+async function runCpp() {
+  if (cppBusy) return;
+  if (location.protocol === 'file:' || location.origin === 'null') {
+    cppSetStatus('Il sito è aperto come file locale', 'err');
+    cppPrint('Il compilatore non può collegarsi al servizio quando la pagina viene aperta direttamente da File o da un’anteprima.\n\nPer usarlo su iPad, il sito deve essere pubblicato su un indirizzo HTTPS e aperto in Safari. Il codice del compilatore è già presente: è il browser che blocca le richieste remote dalle pagine locali.');
+    return;
+  }
+  const code = document.getElementById('cppCode').value;
+  if (!code.trim()) { cppSetStatus('Codice vuoto', 'err'); cppPrint('Scrivi un programma C++ prima di avviare la compilazione.'); return; }
+  if (code.length > 20000) { cppSetStatus('Codice troppo lungo', 'err'); cppPrint('Limite: 20.000 caratteri per esecuzione.'); return; }
+  if (cppInput.value.length > 4000) { cppSetStatus('Input troppo lungo', 'err'); cppPrint('Limite input: 4.000 caratteri.'); return; }
+  cppBusy = true;
+  const runButton = document.getElementById('runCpp');
+  runButton.disabled = true;
+  runButton.textContent = '⏳ Compilazione…';
+  cppSetStatus('Invio al compilatore C++17…');
+  cppPrint('Invio del codice a GCC 9.2…\nAttendi il risultato.');
+  try {
+    const createResponse = await fetch(JUDGE0 + '/submissions/?base64_encoded=false&wait=false', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source_code: code,
+        language_id: 54,
+        compiler_options: '-std=c++17 -O0 -pipe',
+        stdin: cppInput.value,
+        cpu_time_limit: 2,
+        cpu_extra_time: 1,
+        wall_time_limit: 5,
+        memory_limit: 128000
+      })
+    });
+    const created = await createResponse.json().catch(() => ({}));
+    if (!createResponse.ok || !created.token) {
+      const detail = created.error || (created.message && JSON.stringify(created.message)) || 'Il servizio non ha accettato la richiesta.';
+      throw new Error('Servizio compilatore: ' + detail + ' (HTTP ' + createResponse.status + ')');
+    }
+    cppSetStatus('Compilazione ed esecuzione in corso…');
+    let result = null;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      await sleep(800);
+      const pollResponse = await fetch(JUDGE0 + '/submissions/' + encodeURIComponent(created.token) + '?base64_encoded=false&fields=stdout,stderr,compile_output,message,status,time,memory');
+      const polled = await pollResponse.json().catch(() => ({}));
+      if (!pollResponse.ok) throw new Error(polled.error || 'Impossibile recuperare il risultato (HTTP ' + pollResponse.status + ').');
+      if (polled.status && polled.status.id > 2) { result = polled; break; }
+    }
+    if (!result) throw new Error('Il servizio non ha restituito un risultato entro 32 secondi. Riprova tra poco: il servizio pubblico può essere momentaneamente occupato.');
+    const statusId = result.status?.id;
+    const statusText = result.status?.description || 'Esecuzione terminata';
+    const parts = [];
+    if (result.compile_output) parts.push('=== ERRORI DI COMPILAZIONE ===\n' + result.compile_output.trim());
+    if (result.stdout) parts.push('=== OUTPUT ===\n' + result.stdout.trimEnd());
+    if (result.stderr) parts.push('=== STDERR ===\n' + result.stderr.trim());
+    if (result.message) parts.push('=== MESSAGGIO ===\n' + result.message);
+    if (!parts.length) parts.push(statusId === 3 ? 'Programma eseguito senza produrre output.' : 'Nessun output restituito.');
+    if (statusId === 3) {
+      cppSetStatus('Compilazione riuscita · ' + (result.time || '?') + ' s', 'ok');
+      parts.push('\n[Terminato correttamente · memoria ' + (result.memory ?? '?') + ' KB]');
+    } else {
+      cppSetStatus(statusText, 'err');
+      parts.push('\n[Esito: ' + statusText + ']');
+    }
+    cppPrint(parts.join('\n\n'));
+  } catch (error) {
+    cppSetStatus('Connessione o servizio non disponibile', 'err');
+    cppPrint('Non è stato possibile compilare il programma.\n\n' + error.message + '\n\nControlla la connessione Internet e riprova. Se stai aprendo il file in anteprima dentro un’app, prova ad aprirlo in Safari.');
+  } finally {
+    cppBusy = false;
+    runButton.disabled = false;
+    runButton.textContent = '▶ Compila ed esegui';
+  }
+}
+document.getElementById('runCpp').addEventListener('click', runCpp);
+document.getElementById('resetCpp').addEventListener('click', () => {
+  document.getElementById('cppCode').value = cppDefault;
+  cppInput.value = '';
+  cppSetStatus('Compilatore pronto · C++17');
+  cppPrint('Esempio originale ripristinato. Premi “Compila ed esegui” per provarlo.');
+});
+const questionBank=[
+{id:"q01",q:"Una classe in C++ rappresenta…",o:["Un oggetto già creato","Un modello per creare oggetti","Una funzione speciale","Un file eseguibile"],a:1,e:"La classe definisce attributi e metodi; gli oggetti sono le sue istanze."},
+{id:"q02",q:"Quali elementi descrivono lo stato di un oggetto?",o:["Gli attributi e i loro valori","Solo i metodi pubblici","I commenti nel codice","Le librerie incluse"],a:0,e:"Lo stato è determinato dai valori assunti dagli attributi dell'oggetto."},
+{id:"q03",q:"Quale specificatore rende un membro accessibile solo dall'interno della classe e dai suoi friend?",o:["public","protected","private","static"],a:2,e:"private limita l'accesso ai membri della classe e alle funzioni friend autorizzate."},
+{id:"q04",q:"Quando viene normalmente chiamato un costruttore?",o:["Quando si crea un oggetto","Quando termina main","Quando si include una libreria","Quando si stampa un attributo"],a:0,e:"Il costruttore inizializza l'oggetto al momento della sua creazione."},
+{id:"q05",q:"A cosa serve un metodo setter?",o:["A terminare il programma","A modificare un attributo tramite un'interfaccia controllata","A creare automaticamente una sottoclasse","A liberare la memoria"],a:1,e:"Un setter consente di assegnare un valore e può verificarne la validità."},
+{id:"q06",q:"Quale operatore collega una definizione esterna al nome della classe?",o:["->","::","==","&&"],a:1,e:"L'operatore :: è l'operatore di risoluzione dello scope."},
+{id:"q07",q:"L'ereditarietà permette di…",o:["Creare una classe derivata da una classe base","Evitare ogni costruttore","Trasformare una variabile in funzione","Rendere privati tutti i membri"],a:0,e:"Una classe derivata può riutilizzare e specializzare i membri accessibili della classe base."},
+{id:"q08",q:"Qual è la differenza tra overloading e overriding?",o:["Sono sinonimi","Overloading ridefinisce un metodo virtuale ereditato","Overloading usa lo stesso nome con parametri diversi; overriding ridefinisce un metodo ereditato","Overriding cambia solo il nome della classe"],a:2,e:"L'overloading distingue funzioni con parametri diversi; l'overriding ridefinisce una funzione virtuale ereditata."},
+{id:"q09",q:"Quale parola chiave introduce una classe in C++?",o:["object","class","structclass","define"],a:1,e:"La parola chiave class introduce una definizione di classe."},
+{id:"q10",q:"In una classe, un metodo è…",o:["Una funzione membro","Un tipo di commento","Un file esterno obbligatorio","Una variabile globale"],a:0,e:"Un metodo è una funzione membro che definisce un comportamento della classe."},
+{id:"q11",q:"Che cosa indica this dentro un metodo non statico?",o:["La classe base","Un riferimento all'oggetto corrente","Il programma principale","Il prossimo oggetto da creare"],a:1,e:"this è un puntatore all'oggetto corrente su cui è invocato il metodo."},
+{id:"q12",q:"Qual è il ruolo principale di un distruttore?",o:["Inizializzare ogni attributo","Gestire la pulizia quando un oggetto viene distrutto","Duplicare l'oggetto","Richiamare sempre main"],a:1,e:"Il distruttore viene invocato alla fine della vita dell'oggetto e permette di rilasciare risorse."},
+{id:"q13",q:"Come si scrive il distruttore della classe Studente?",o:["!Studente()","delete Studente()","~Studente()","destroy Studente()"],a:2,e:"Il distruttore ha il nome della classe preceduto dal carattere ~."},
+{id:"q14",q:"Che cosa significa incapsulamento?",o:["Raggruppare dati e metodi e controllarne l'accesso","Scrivere tutto in main","Usare solo variabili globali","Convertire C++ in C"],a:0,e:"L'incapsulamento protegge lo stato interno e offre metodi controllati per interagire con l'oggetto."},
+{id:"q15",q:"Quale accesso è disponibile anche alle classi derivate?",o:["private sempre","protected","local","extern"],a:1,e:"I membri protected sono accessibili nella classe e nelle classi derivate, con le regole del linguaggio."},
+{id:"q16",q:"Quale parola chiave abilita il dispatch dinamico di un metodo?",o:["virtual","inline","const","friend"],a:0,e:"Un metodo virtuale può essere risolto in base al tipo dinamico dell'oggetto."},
+{id:"q17",q:"A cosa serve override?",o:["A creare un nuovo namespace","A chiedere al compilatore di verificare una ridefinizione virtuale","A rendere una variabile globale","A impedire l'ereditarietà"],a:1,e:"override segnala l'intenzione di ridefinire una funzione virtuale e permette di rilevare firme non corrispondenti."},
+{id:"q18",q:"Che cos'è il polimorfismo dinamico?",o:["La scelta del metodo in base al tipo dinamico tramite funzioni virtuali","La possibilità di usare solo int","La creazione di più file","La conversione automatica di ogni classe"],a:0,e:"Con funzioni virtuali, una chiamata tramite base può eseguire l'implementazione della classe derivata."},
+{id:"q19",q:"Quale dichiarazione rende una classe astratta?",o:["Una variabile static","Almeno una funzione virtuale pura","Un costruttore vuoto","Un metodo private"],a:1,e:"Una classe con almeno una funzione virtuale pura, dichiarata con = 0, è astratta."},
+{id:"q20",q:"Qual è il significato di const alla fine di un metodo membro?",o:["Il metodo non può essere chiamato","Il metodo non modifica lo stato osservabile dell'oggetto tramite this","Il metodo è sempre statico","Il metodo viene eseguito una sola volta"],a:1,e:"Un metodo const non può modificare i membri non mutable dell'oggetto."},
+{id:"q21",q:"Quale sintassi crea un oggetto chiamato s della classe Studente?",o:["Studente s;","object s = Studente;","new Studente s();","class s Studente;"],a:0,e:"Studente s; dichiara un oggetto automatico di tipo Studente."},
+{id:"q22",q:"Che cosa fa un costruttore di copia?",o:["Distrugge l'originale","Crea un oggetto inizializzandolo da un altro oggetto dello stesso tipo","Confronta due classi","Trasforma una classe in funzione"],a:1,e:"Il costruttore di copia inizializza un nuovo oggetto a partire da un oggetto dello stesso tipo."},
+{id:"q23",q:"Quale simbolo si usa per accedere a un membro tramite un oggetto non puntatore?",o:[".","->","::","*"],a:0,e:"L'operatore punto accede ai membri di un oggetto; -> si usa con un puntatore."},
+{id:"q24",q:"Quale simbolo accede a un membro attraverso un puntatore a oggetto?",o:[".","->","::","&"],a:1,e:"L'operatore -> dereferenzia il puntatore e accede al membro."},
+{id:"q25",q:"Che cosa rappresenta una relazione di composizione?",o:["Un oggetto contiene o possiede un altro oggetto come parte del proprio stato","Una funzione chiama se stessa","Due classi hanno lo stesso nome","Una classe eredita sempre da due classi"],a:0,e:"La composizione modella una relazione parte-tutto con un oggetto che contiene un altro oggetto."},
+{id:"q26",q:"Qual è una caratteristica di una funzione membro static?",o:["Richiede sempre un oggetto per essere chiamata","Non ha un puntatore this","Può accedere direttamente a ogni membro non statico","È automaticamente virtuale"],a:1,e:"Una funzione membro static non è associata a una specifica istanza e non possiede this."},
+{id:"q27",q:"Quale forma di ereditarietà indica class Studente : public Persona?",o:["Ereditarietà pubblica","Ereditarietà privata","Composizione","Overloading"],a:0,e:"La modalità public mantiene public e protected della base rispettivamente public e protected nella derivata."},
+{id:"q28",q:"Perché un distruttore di una classe base polimorfica è spesso virtual?",o:["Per permettere la distruzione corretta di oggetti derivati tramite puntatore alla base","Per impedire la creazione di oggetti","Per rendere tutti i metodi statici","Per velocizzare ogni ciclo"],a:0,e:"Un distruttore virtuale assicura la chiamata della catena di distruttori corretta quando si elimina tramite puntatore alla base."},
+{id:"q29",q:"Che cosa restituisce normalmente un getter?",o:["Il valore di un attributo o un'informazione dell'oggetto","La definizione completa della classe","Il codice macchina","Un nuovo namespace"],a:0,e:"Un getter espone in modo controllato la lettura di un dato o di una proprietà."},
+{id:"q30",q:"Quale affermazione su struct e class in C++ è corretta?",o:["Sono tipi completamente diversi e incompatibili","Differiscono per l'accesso predefinito: public in struct e private in class","struct non può avere metodi","class non può avere costruttori"],a:1,e:"Entrambe possono contenere dati e metodi; cambia principalmente l'accesso predefinito e quello di ereditarietà."},
+{id:"q31",q:"A cosa serve un namespace?",o:["A organizzare nomi e ridurre conflitti tra identificatori","A creare oggetti automaticamente","A sostituire ogni classe","A eseguire il programma più velocemente"],a:0,e:"I namespace raggruppano identificatori e aiutano a evitare collisioni tra nomi."},
+{id:"q32",q:"Quale libreria standard dichiara std::vector?",o:["<iostream>","<vector>","<string>","<fstream>"],a:1,e:"Il contenitore std::vector è dichiarato nell'header <vector>."},
+{id:"q33",q:"Quale contenitore è pensato per memorizzare coppie chiave-valore ordinate per chiave?",o:["std::vector","std::stack","std::map","std::queue"],a:2,e:"std::map memorizza coppie chiave-valore mantenendo le chiavi ordinate secondo il comparatore."},
+{id:"q34",q:"Che cosa indica un riferimento in C++?",o:["Un alias per un oggetto esistente","Un nuovo tipo di ciclo","Un array dinamico","Un file di intestazione"],a:0,e:"Un riferimento è un altro nome per un oggetto e deve essere inizializzato quando viene dichiarato."},
+{id:"q35",q:"Quale header serve per usare std::ifstream?",o:["<fstream>","<iomanip>","<cmath>","<algorithm>"],a:0,e:"Le classi per la gestione dei file, tra cui ifstream, sono dichiarate in <fstream>."},
+{id:"q36",q:"Quale algoritmo standard ordina un intervallo?",o:["std::find","std::sort","std::count","std::copy"],a:1,e:"std::sort ordina gli elementi dell'intervallo indicato usando l'ordinamento predefinito o un comparatore."}
+];
+let questions=[],recentQuizIds=[];
+function pickEightQuestions(){
+  try { recentQuizIds=JSON.parse(localStorage.getItem('oopLabRecentQuizIds')||'[]'); if(!Array.isArray(recentQuizIds))recentQuizIds=[]; } catch(e){recentQuizIds=[];}
+  let available=questionBank.filter(q=>!recentQuizIds.includes(q.id));
+  if(available.length<8){recentQuizIds=[];available=questionBank.slice();}
+  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
+  questions=available.slice(0,8);
+  recentQuizIds=[...recentQuizIds,...questions.map(q=>q.id)].slice(-28);
+  try{localStorage.setItem('oopLabRecentQuizIds',JSON.stringify(recentQuizIds));}catch(e){}
+}
+
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderQ(){let q=questions[index];answered=false;$("qcount").textContent=`Domanda ${index+1} di ${questions.length}`;$("score").textContent=`Punteggio: ${score}`;$("question").textContent=q.q;$("feedback").textContent="Seleziona una risposta.";$("next").disabled=true;$("next").textContent=index===questions.length-1?"Vedi risultato":"Prossima →";$("options").innerHTML="";
+q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i,b);$("options").appendChild(b)})}
+function choose(i,btn){if(answered)return;answered=true;let q=questions[index];[...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct")});if(i===q.a){score++;$("feedback").textContent="Corretto! "+q.e}else{btn.classList.add("wrong");$("feedback").textContent="Non proprio. "+q.e}$("score").textContent=`Punteggio: ${score}`;$("next").disabled=false}
+$("next").onclick=()=>{if(index<questions.length-1){index++;renderQ()}else{$("question").textContent=`Hai totalizzato ${score} su ${questions.length}.`; $("options").innerHTML="";$("feedback").textContent=score>=7?"Ottimo ripasso: hai consolidato i concetti principali.":score>=5?"Buon lavoro: ripassa le risposte che hai sbagliato.":"Riapri le lezioni e riprova: procedi un argomento alla volta.";$("next").disabled=true;$("next").textContent="Quiz completato"}};
+$("restart").onclick=()=>{pickEightQuestions();index=0;score=0;renderQ()};pickEightQuestions();renderQ();
+
+const chatHistory = [];
+const chatMessages = $("chatMessages");
+function addBubble(role, text) {
+  const div = document.createElement("div");
+  div.className = "bubble " + role;
+  const label = document.createElement("b");
+  label.textContent = role === "user" ? "Tu" : "Tutor OOP";
+  div.appendChild(label);
+  div.appendChild(document.createElement("br"));
+  div.appendChild(document.createTextNode(text));
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+async function sendChat() {
+  const input = $("chatInput");
+  const message = input.value.trim();
+  if (!message) return;
+  if (message.length > 3000) {
+    $("chatStatus").textContent = "Messaggio troppo lungo: massimo 3000 caratteri.";
+    return;
+  }
+  addBubble("user", message);
+  chatHistory.push({ role: "user", content: message });
+  input.value = "";
+  $("sendChat").disabled = true;
+  $("chatStatus").textContent = "Il tutor sta preparando la risposta…";
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHistory.slice(-12) })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Errore del server. Controlla che il backend sia avviato.");
+    const answer = data.answer || "Non è arrivata una risposta. Riprova.";
+    addBubble("assistant", answer);
+    chatHistory.push({ role: "assistant", content: answer });
+    $("chatStatus").textContent = "Risposta ricevuta.";
+  } catch (err) {
+    addBubble("assistant", "Non riesco a collegarmi al tutor AI. " + err.message + " Se stai aprendo il file HTML direttamente, avvia il server seguendo il README.");
+    $("chatStatus").textContent = "Connessione non disponibile.";
+    chatHistory.pop();
+  } finally {
+    $("sendChat").disabled = false;
+    input.focus();
+  }
+}
+$("sendChat").addEventListener("click", sendChat);
+$("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+$("clearChat").addEventListener("click", () => {
+  chatHistory.length = 0;
+  chatMessages.innerHTML = "";
+  addBubble("assistant", "Chat azzerata. Quale argomento di OOP vuoi affrontare?");
+  $("chatStatus").textContent = "Nuova conversazione.";
+});
+</script>
+</body>
+</html>
