@@ -578,6 +578,24 @@ function addBubble(role, text) {
   chatMessages.appendChild(div);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+function analyzeCppWithTutor() {
+  const code = $("cppCode").value.trim();
+  const input = $("cppInput").value.trim();
+
+  if (!code) {
+    alert("Prima scrivi un programma C++.");
+    return;
+  }
+
+  const prompt =
+    "Analizza questo codice C++: individua gli errori, spiegali e mostra la versione corretta passo dopo passo.\n\n" +
+    "CODICE:\n" + code +
+    (input ? "\n\nINPUT:\n" + input : "");
+
+  $("chatInput").value = prompt;
+  $("dubbi").scrollIntoView({ behavior: "smooth" });
+  sendChat();
+}
 async function sendChat() {
   const input = $("chatInput");
   const message = input.value.trim();
