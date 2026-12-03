@@ -630,6 +630,7 @@ async function sendChat() {
     input.focus();
   }
 }
+$("analyzeCpp").addEventListener("click", analyzeCppWithTutor);$("analyzeCpp").addEventListener("click", analyzeCppWithTutor);
 $("sendChat").addEventListener("click", sendChat);
 $("chatInput").addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
