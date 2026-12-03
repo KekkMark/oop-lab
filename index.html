@@ -447,7 +447,7 @@ async function runCpp() {
   cppSetStatus('Invio al compilatore C++17…');
   cppPrint('Invio del codice a GCC 9.2…\nAttendi il risultato.');
   try {
-    const createResponse = await fetch(JUDGE0 + '/submissions/?base64_encoded=false&wait=false', {
+    const createResponse = await fetch(JUDGE0 + '/submissions/?base64_encoded=true&wait=false' {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
